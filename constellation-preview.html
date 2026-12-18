@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Constellation — vista previa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+</style>
+<style>
+  html { background:#000; color-scheme:dark; scroll-behavior:smooth; }
+  .arc-clip { clip-path: ellipse(87% 100% at 50% 100%); }
+  .arc-glow { filter: drop-shadow(0 -3px 16px rgba(170,200,255,.28)); }
+  .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .no-scrollbar { scrollbar-width:none; } .no-scrollbar::-webkit-scrollbar { display:none; }
+  @keyframes rise { from { opacity:0; transform:translateY(60px);} to { opacity:1; transform:none; } }
+  .world-col { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d,0ms); }
+  @media (prefers-reduced-motion: reduce) { .world-col { animation:none; } }
+</style>
+</head>
+<body class="bg-black font-sans text-white antialiased">
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/60 backdrop-blur-xl">
+  <nav class="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6">
+    <a href="#inicio" class="flex items-center gap-2.5 font-semibold tracking-tight">
+      <span class="grid size-8 place-items-center rounded-lg bg-white text-black" data-glyph="cubo" data-cls="w-5"></span>
+      Constellation
+    </a>
+    <ul class="hidden items-center gap-8 text-sm text-white/60 md:flex">
+      <li><a href="#plataforma" class="hover:text-white">Plataforma</a></li>
+      <li><a href="#mundos" class="hover:text-white">Mundos</a></li>
+      <li><a href="#empezar" class="hover:text-white">Precios</a></li>
+    </ul>
+    <a href="#empezar" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-black hover:opacity-85">Empezar gratis</a>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="relative overflow-hidden pt-32">
+    <div class="mx-auto max-w-3xl px-6 text-center">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-white/50 uppercase">Constellation · 09 mundos</p>
+      <h1 class="mt-6 text-5xl leading-[1.02] font-semibold tracking-tight text-balance sm:text-7xl">Nueve mundos.<br/><span class="text-white/40">Una sola constelación.</span></h1>
+      <p class="mx-auto mt-6 max-w-xl text-base text-white/60 sm:text-lg">Identidad, pagos, datos, analítica y más: módulos independientes que orbitan el mismo núcleo para que construyas productos sin rearmar la base cada vez.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="#empezar" class="rounded-full bg-white px-6 py-3 text-sm font-medium text-black hover:opacity-85">Empezar gratis</a>
+        <a href="#mundos" class="rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white/80 hover:border-white/40 hover:text-white">Explorar los mundos</a>
+      </div>
+    </div>
+    <div class="no-scrollbar mt-20 overflow-x-auto">
+      <div class="mx-auto max-w-[1600px] min-w-[980px] px-4">
+        <ol id="index" class="flex gap-2 lg:gap-4"></ol>
+        <div class="arc-glow mt-8">
+          <div id="columns" class="arc-clip flex h-[clamp(560px,82vh,960px)] gap-2 lg:gap-4"></div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-4 text-center font-mono text-[10px] text-white/30 md:hidden">← desliza para ver los 9 mundos →</p>
+  </section>
+
+  <section class="mx-auto mt-24 max-w-[1400px] px-6">
+    <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 md:grid-cols-4">
+      <div class="bg-black px-6 py-10 text-center"><dt class="font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">mundos conectados</dt><dd class="mt-3 text-4xl font-semibold tracking-tight">09</dd></div>
+      <div class="bg-black px-6 py-10 text-center"><dt class="font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">disponibilidad</dt><dd class="mt-3 text-4xl font-semibold tracking-tight">99.99%</dd></div>
+      <div class="bg-black px-6 py-10 text-center"><dt class="font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">latencia media</dt><dd class="mt-3 text-4xl font-semibold tracking-tight">&lt;40ms</dd></div>
+      <div class="bg-black px-6 py-10 text-center"><dt class="font-mono text-[11px] tracking-[0.2em] text-white/40 uppercase">soporte humano</dt><dd class="mt-3 text-4xl font-semibold tracking-tight">24/7</dd></div>
+    </dl>
+  </section>
+
+  <section id="plataforma" class="mx-auto max-w-[1400px] scroll-mt-24 px-6 py-32">
+    <p class="font-mono text-[11px] tracking-[0.3em] text-white/50 uppercase">Plataforma</p>
+    <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Un núcleo. <span class="text-white/40">Órbitas infinitas.</span></h2>
+    <div id="features" class="mt-14 grid gap-4 md:grid-cols-3"></div>
+  </section>
+
+  <section id="mundos" class="mx-auto max-w-[1400px] scroll-mt-24 px-6 pb-32">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div><p class="font-mono text-[11px] tracking-[0.3em] text-white/50 uppercase">Los mundos</p>
+      <h2 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Elige por dónde empezar.</h2></div>
+      <p class="max-w-sm text-sm text-white/55">Cada mundo es un módulo con su propia API. Actívalos uno a uno o todos a la vez.</p>
+    </div>
+    <div id="cards" class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <section id="empezar" class="mx-auto max-w-[1400px] scroll-mt-24 px-6 pb-32">
+    <div class="relative overflow-hidden rounded-[2.5rem] border border-white/10 px-8 pt-20 pb-40 text-center sm:pb-56">
+      <div class="arc-glow absolute inset-x-0 top-[55%] bottom-0">
+        <div id="cta-planet" class="relative h-full overflow-hidden" style="clip-path: ellipse(70% 100% at 50% 100%)"></div>
+      </div>
+      <div class="relative">
+        <p class="font-mono text-[11px] tracking-[0.3em] text-white/50 uppercase">Empieza hoy</p>
+        <h2 class="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-tight sm:text-6xl">Tu producto merece su propio mundo.</h2>
+        <p class="mx-auto mt-5 max-w-lg text-white/60">Plan gratuito para siempre con los nueve mundos. Sin tarjeta de crédito.</p>
+        <a href="#" class="mt-9 inline-flex rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black hover:opacity-85">Crear cuenta gratis</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-white/10 px-6 py-10 text-center font-mono text-[11px] text-white/35">© Constellation · Hecho con Astro + Tailwind CSS</footer>
+
+<script>
+const G = {
+  anillo:'M24 4 41.32 14v20L24 44 6.68 34V14Z M24 12 13.61 18v12L24 36l10.39-6V18Z M24 19l4.33 2.5v5L24 29l-4.33-2.5v-5Z',
+  cubo:'M24 5 40 14 24 23 8 14Z M6 17.5l16 9V44L6 35Z M42 17.5V35l-16 9V26.5Z',
+  delta:'M24 4 41.32 14v20L24 44 6.68 34V14Z M24 14l9.5 17h-19Z',
+  orbita:'M24 5a19 19 0 1 0 0 38a19 19 0 1 0 0-38Z M24 11a13 13 0 1 1 0 26a13 13 0 1 1 0-26Z M24 18a6 6 0 1 0 0 12a6 6 0 1 0 0-12Z',
+  cruz:'M19 5h10v14h14v10H29v14H19V29H5V19h14Z M22 22h4v4h-4Z',
+  diamante:'M24 3 45 24 24 45 3 24Z M24 13 35 24 24 35 13 24Z M24 19.5l4.5 4.5-4.5 4.5-4.5-4.5Z',
+  barras:'M7 15h6v18H7Z M16 8h6v32h-6Z M26 8h6v32h-6Z M35 15h6v18h-6Z',
+  nabla:'M24 4 41.32 14v20L24 44 6.68 34V14Z M24 34l-9.5-17h19Z',
+  chevrons:'M7 9l17 11 17-11v8L24 28 7 17Z M7 23l17 11 17-11v8L24 42 7 31Z',
+};
+const craters = (s,a=.22)=>s.map(([x,y,r])=>`radial-gradient(circle at ${x}% ${y}%, rgba(0,0,0,${a}) 0 ${r}px, rgba(255,255,255,0.08) ${r+1}px, transparent ${r+3}px)`).join(', ');
+const W = [
+ {id:'marte',n:'01',name:'Marte',module:'Identidad',d:'Cuentas, inicio de sesión y permisos listos para cualquier producto.',g:'anillo',t:{freq:'0.012 0.02',oct:5,seed:3,r:'0.22 0.48 0.7 0.84 0.6',gg:'0.07 0.18 0.3 0.44 0.28',b:'0.04 0.09 0.16 0.27 0.15'},o:craters([[28,74,6],[70,86,11],[40,90,4],[62,64,5]])},
+ {id:'venus',n:'02',name:'Venus',module:'Pagos',d:'Cobros, suscripciones y facturación en una sola integración.',g:'cubo',t:{freq:'0.004 0.008',oct:4,seed:11,r:'0.5 0.8 0.94 0.98',gg:'0.26 0.55 0.78 0.9',b:'0.1 0.28 0.52 0.74'}},
+ {id:'jupiter',n:'03',name:'Júpiter',module:'Datos',d:'Base de datos gestionada que escala contigo sin que lo notes.',g:'delta',t:{freq:'0.002 0.035',oct:5,seed:7,r:'0.42 0.86 0.96 0.68 0.92 0.55',gg:'0.22 0.66 0.9 0.42 0.82 0.3',b:'0.13 0.46 0.8 0.28 0.72 0.2'}},
+ {id:'saturno',n:'04',name:'Saturno',module:'Almacenamiento',d:'Archivos, imágenes y videos servidos desde el borde de la red.',g:'orbita',t:{freq:'0.001 0.02',oct:3,seed:5,c:2,off:-0.5,r:'0.3 0.5 0.64 0.58',gg:'0.26 0.44 0.56 0.5',b:'0.22 0.36 0.46 0.4'}},
+ {id:'urano',n:'05',name:'Urano',module:'Mensajería',d:'Correos, notificaciones y chat en tiempo real con una API.',g:'cruz',t:{freq:'0.003 0.008',oct:2,seed:2,c:1.8,off:-0.4,r:'0.12 0.3 0.5 0.62',gg:'0.32 0.58 0.76 0.84',b:'0.38 0.64 0.8 0.86'},o:'linear-gradient(to bottom, rgba(150,230,240,0.25), transparent 45%)'},
+ {id:'tierra',n:'06',name:'Tierra',module:'Núcleo',d:'El centro de la constelación: proyectos, equipos y entornos.',g:'diamante',t:{freq:'0.01 0.016',oct:6,seed:19,r:'0.03 0.06 0.12 0.8 0.96',gg:'0.12 0.2 0.32 0.85 0.98',b:'0.3 0.45 0.6 0.9 1'},o:'radial-gradient(130% 55% at 50% 0%, rgba(140,190,255,0.35), transparent 60%)'},
+ {id:'neptuno',n:'07',name:'Neptuno',module:'Analítica',d:'Métricas y eventos de producto para decidir con datos.',g:'barras',t:{freq:'0.003 0.025',oct:4,seed:23,r:'0.06 0.1 0.14 0.5 0.9',gg:'0.16 0.26 0.32 0.62 0.94',b:'0.7 0.88 0.95 0.98 1'}},
+ {id:'pluton',n:'08',name:'Plutón',module:'Seguridad',d:'Cifrado, auditoría y cumplimiento sin configuraciones eternas.',g:'nabla',t:{freq:'0.015',oct:6,seed:29,r:'0.2 0.38 0.66 0.86',gg:'0.18 0.35 0.63 0.84',b:'0.16 0.32 0.6 0.82'},o:craters([[35,70,5],[60,80,8],[45,58,3]],.25)},
+ {id:'mercurio',n:'09',name:'Mercurio',module:'Automatización',d:'Flujos y tareas programadas que trabajan mientras duermes.',g:'chevrons',t:{freq:'0.02',oct:6,seed:31,r:'0.18 0.32 0.48 0.62',gg:'0.18 0.32 0.48 0.62',b:'0.19 0.33 0.5 0.64'},o:craters([[25,55,7],[72,66,9],[50,78,5],[30,88,10],[80,90,4],[58,46,4]],.3)},
+];
+const glyph=(n,cls='')=>`<svg viewBox="0 0 48 48" class="${cls}" fill="currentColor" aria-hidden="true"><path d="${G[n]}" fill-rule="evenodd"/></svg>`;
+const tex=(w,uid,cls='')=>{const t=w.t,c=t.c??2.4,o=t.off??-0.7,f=`tex-${w.id}-${uid}`;
+ return `<div class="pointer-events-none absolute inset-0 ${cls}"><svg class="h-full w-full" preserveAspectRatio="none"><filter id="${f}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="${t.freq}" numOctaves="${t.oct}" seed="${t.seed}" stitchTiles="stitch"/><feColorMatrix type="matrix" values="${c} 0 0 0 ${o}  ${c} 0 0 0 ${o}  ${c} 0 0 0 ${o}  0 0 0 0 1"/><feComponentTransfer><feFuncR type="table" tableValues="${t.r}"/><feFuncG type="table" tableValues="${t.gg}"/><feFuncB type="table" tableValues="${t.b}"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#${f})"/></svg>${w.o?`<div class="absolute inset-0" style="background:${w.o}"></div>`:''}<div class="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.10),transparent_18%,transparent_55%,rgba(0,0,0,0.55))]"></div></div>`};
+
+document.querySelectorAll('[data-glyph]').forEach(el=>el.innerHTML=glyph(el.dataset.glyph,el.dataset.cls));
+document.getElementById('index').innerHTML=W.map(w=>`<li class="flex-1 text-center"><a href="#mundo-${w.id}" class="group inline-flex flex-col items-center"><span class="font-mono text-[11px] text-white/80">${w.n}</span>${glyph(w.g,'mt-6 w-8 lg:w-10 text-white transition-transform group-hover:-translate-y-0.5')}<span class="mt-14 font-mono text-[9px] leading-tight text-white/40">Constellation<br>${w.name}</span></a></li>`).join('');
+document.getElementById('columns').innerHTML=W.map((w,i)=>`<a href="#mundo-${w.id}" class="world-col group relative h-full flex-1 overflow-hidden rounded-b-[999px] bg-neutral-900" style="--d:${i*70}ms">${tex(w,'hero','transition-transform duration-[1200ms] ease-out group-hover:scale-110')}${glyph(w.g,'absolute top-[40%] left-1/2 w-[50%] max-w-24 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.35)] transition-[scale] duration-500 group-hover:scale-110')}<span class="vertical-text absolute bottom-[13%] left-1/2 -translate-x-1/2 text-[clamp(1rem,2vw,2.1rem)] leading-none font-semibold tracking-tight whitespace-nowrap text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.3)]">Constellation</span><span class="absolute bottom-[4%] left-1/2 grid size-9 lg:size-11 -translate-x-1/2 place-items-center rounded-xl bg-white text-neutral-900 shadow-lg">${glyph(w.g,'w-5 lg:w-6')}</span></a>`).join('');
+const F=[['diamante','Todo encaja','Cada mundo funciona solo, pero juntos comparten usuarios, datos y permisos sin integraciones extra.'],['orbita','Escala sin pensar','Empiezas con un mundo y sumas los demás cuando los necesites. Pagas solo lo que usas.'],['nabla','Seguro desde el inicio','Cifrado, registros de auditoría y copias de seguridad activados por defecto en todos los mundos.']];
+document.getElementById('features').innerHTML=F.map(([g,t,p])=>`<article class="rounded-3xl border border-white/10 bg-white/[0.03] p-8 hover:bg-white/[0.06]"><span class="grid size-12 place-items-center rounded-2xl bg-white text-black">${glyph(g,'w-7')}</span><h3 class="mt-8 text-xl font-semibold tracking-tight">${t}</h3><p class="mt-3 text-sm leading-relaxed text-white/55">${p}</p></article>`).join('');
+document.getElementById('cards').innerHTML=W.map(w=>`<article id="mundo-${w.id}" class="group scroll-mt-24 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]"><div class="relative h-48 overflow-hidden"><div class="arc-glow absolute inset-x-0 top-6 bottom-0"><div class="arc-clip relative h-full overflow-hidden">${tex(w,'card','transition-transform duration-[1200ms] ease-out group-hover:scale-110')}</div></div>${glyph(w.g,'absolute top-[58%] left-1/2 w-14 -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-[0_4px_16px_rgba(0,0,0,0.4)]')}<span class="absolute top-4 left-5 font-mono text-[11px] text-white/60">${w.n}</span></div><div class="p-7"><div class="flex items-baseline justify-between gap-4"><h3 class="text-xl font-semibold tracking-tight">${w.module}</h3><span class="font-mono text-[11px] text-white/40">Constellation ${w.name}</span></div><p class="mt-3 text-sm leading-relaxed text-white/55">${w.d}</p></div></article>`).join('');
+document.getElementById('cta-planet').innerHTML=tex(W[5],'cta');
+</script>
+</body>
+</html>
