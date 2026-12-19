@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidad · n8n cotizaciones</title>
+  <meta name="description" content="Política de privacidad de la aplicación de uso personal n8n cotizaciones.">
+  <style>
+    :root {
+      --texto: #1f2933;
+      --suave: #52606d;
+      --fondo: #f7f9fb;
+      --tarjeta: #ffffff;
+      --borde: #e4e7eb;
+      --acento: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--texto);
+      background: var(--fondo);
+    }
+    main {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 40px 44px;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+    }
+    h1 { font-size: 1.9rem; margin: 0 0 4px; }
+    h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+    p, li { color: var(--texto); }
+    ul { padding-left: 1.3rem; }
+    .fecha { color: var(--suave); margin: 0 0 28px; font-size: .95rem; }
+    a { color: var(--acento); }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--borde);
+      color: var(--suave);
+      font-size: .9rem;
+    }
+    @media (max-width: 640px) {
+      main { margin: 0; padding: 28px 20px; border-radius: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Política de Privacidad</h1>
+    <p class="fecha">Aplicación: <strong>n8n cotizaciones</strong> · Última actualización: 19 de diciembre de 2026</p>
+
+    <h2>1. Qué es esta aplicación</h2>
+    <p>
+      <strong>n8n cotizaciones</strong> es una automatización de <strong>uso personal</strong>, creada y operada
+      por su propio desarrollador. No es un servicio público ni está disponible para otras personas.
+      Su única función es organizar las solicitudes de cotización que llegan a la cuenta de correo del
+      desarrollador.
+    </p>
+
+    <h2>2. Qué datos se usan</h2>
+    <p>Con la autorización de la cuenta de Google del propio desarrollador, la aplicación accede a:</p>
+    <ul>
+      <li>Los correos de esa cuenta que tienen la etiqueta <em>Cotizaciones</em>: remitente, fecha, asunto, texto del mensaje y archivos adjuntos.</li>
+      <li>Las etiquetas de Gmail, únicamente para marcar los correos ya procesados.</li>
+    </ul>
+    <p>No se accede a correos sin esa etiqueta para ningún otro fin, ni a contactos, calendario u otros datos de la cuenta.</p>
+
+    <h2>3. Para qué se usan</h2>
+    <ul>
+      <li>Crear una carpeta por cada solicitud de cotización y guardar en ella el mensaje y sus adjuntos.</li>
+      <li>Enviar al propio desarrollador un aviso del nuevo pedido mediante un bot de Telegram.</li>
+      <li>Marcar en Gmail los correos ya procesados para no repetirlos.</li>
+    </ul>
+
+    <h2>4. Dónde se guardan</h2>
+    <p>
+      Los datos se guardan en el equipo o servidor del desarrollador y, opcionalmente, en su propio
+      almacenamiento en la nube (OneDrive). No se almacenan en servidores de terceros controlados por esta aplicación.
+    </p>
+
+    <h2>5. Con quién se comparten</h2>
+    <p>
+      Los datos <strong>no se venden, no se alquilan y no se comparten</strong> con terceros para publicidad
+      ni para ningún otro fin. La única transmisión es el aviso que se envía a través de la API de Telegram
+      al chat privado del propio desarrollador, con el resumen del pedido (remitente, asunto, texto y nombres de adjuntos).
+    </p>
+
+    <h2>6. Uso de datos de las API de Google</h2>
+    <p>
+      El uso y la transferencia de la información recibida de las API de Google se ajustan a la
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de datos del usuario de los servicios de API de Google</a>,
+      incluidos los requisitos de Uso Limitado (<em>Limited Use</em>).
+    </p>
+
+    <h2>7. Conservación y eliminación</h2>
+    <p>
+      Los archivos se conservan mientras el desarrollador los necesite para gestionar las cotizaciones.
+      El acceso de la aplicación a la cuenta de Google puede revocarse en cualquier momento desde
+      <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.
+    </p>
+
+    <h2>8. Contacto</h2>
+    <p>Para cualquier consulta sobre esta política: <a href="mailto:TU_CORREO@gmail.com">TU_CORREO@gmail.com</a></p>
+
+    <footer>
+      <a href="./">← Volver a la página principal</a>
+    </footer>
+  </main>
+</body>
+</html>
